@@ -8,65 +8,271 @@
 <style>
   /* Basic Reset */
   * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
-  body { background: linear-gradient(to bottom, #dce4f0, #a3b6d4); color:#000; }
+  
+  /* Smooth Scroll Behavior */
+  html { scroll-behavior: smooth; }
+  
+  body { 
+    background: linear-gradient(to bottom, #dce4f0, #a3b6d4); 
+    color:#000;
+    padding-top: 60px; /* Space for fixed nav */
+  }
+
+  /* Navigation */
+  .nav-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(240, 240, 240, 0.95);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+  }
+
+  .nav-menu a {
+    color: #1a3e72;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+  }
+
+  .nav-menu a:hover {
+    color: #7a9ec7;
+  }
 
   /* Window 7 style container */
   .window {
     background:#f0f0f0;
     border: 1px solid #7a9ec7;
-    border-radius:4px;
+    border-radius:8px;
     box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
-    padding:1.5rem;
+    padding:2rem;
     max-width: 900px;
     margin: 2rem auto;
     animation: fadeIn 1s ease-in;
   }
 
   header {
-    display:flex; justify-content:space-between; align-items:center;
+    display:flex; 
+    justify-content:space-between; 
+    align-items:center;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 
-  .profile img { width:120px; height:120px; border-radius:50%; border:2px solid #7a9ec7; }
-  .profile-info { max-width: 60%; }
-  .profile-info h1 { color:#1a3e72; font-size:2rem; margin-bottom:0.3rem; }
-  .profile-info h3 { font-weight:400; color:#333; margin-bottom:0.5rem; }
-  .contact-info { text-align:right; font-size:0.9rem; color:#1a3e72; }
-  .contact-info div { margin:0.3rem 0; display:flex; align-items:center; justify-content:flex-end; }
-  .contact-info i { margin-left:0.5rem; }
+  .profile img { 
+    width:150px; 
+    height:150px; 
+    border-radius:50%; 
+    border:3px solid #7a9ec7;
+    transition: transform 0.3s;
+  }
 
-  hr { border:none; border-top:1px solid #7a9ec7; margin:1rem 0; }
+  .profile img:hover {
+    transform: scale(1.05);
+  }
 
-  section { margin-top:1rem; }
-  h2 { color:#1a3e72; margin-bottom:0.5rem; }
+  .profile-info { 
+    flex: 1;
+    min-width: 300px;
+  }
+
+  .profile-info h1 { 
+    color:#1a3e72; 
+    font-size:2.2rem; 
+    margin-bottom:0.5rem; 
+  }
+
+  .profile-info h3 { 
+    font-weight:400; 
+    color:#333; 
+    margin-bottom:0.8rem; 
+  }
+
+  .contact-info { 
+    text-align:right; 
+    font-size:1rem; 
+    color:#1a3e72;
+  }
+
+  .contact-info div { 
+    margin:0.5rem 0; 
+    display:flex; 
+    align-items:center; 
+    justify-content:flex-end;
+    transition: transform 0.3s;
+  }
+
+  .contact-info div:hover {
+    transform: translateX(-5px);
+  }
+
+  hr { 
+    border:none; 
+    border-top:2px solid #7a9ec7; 
+    margin:1.5rem 0; 
+  }
+
+  section { 
+    margin-top:2rem;
+    scroll-margin-top: 70px; /* Offset for fixed nav */
+  }
+
+  h2 { 
+    color:#1a3e72; 
+    margin-bottom:1rem;
+    font-size: 1.8rem;
+  }
 
   /* Skills */
-  .skills { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
-  .skill { background:#c0d6f5; padding:0.4rem 0.8rem; border-radius:20px; font-size:0.85rem; transition:0.3s; }
-  .skill:hover { background:#7a9ec7; color:#fff; transform:translateY(-2px); }
+  .skills { 
+    display:flex; 
+    flex-wrap:wrap; 
+    gap:0.8rem; 
+    margin-top:1rem; 
+  }
 
-  /* Experience/Education cards */
-  .card { background:#e8efff; padding:1rem; margin-bottom:0.8rem; border-left:4px solid #7a9ec7; border-radius:3px; animation: slideIn 0.5s ease forwards; opacity:0; }
-  .card h3 { color:#1a3e72; margin-bottom:0.3rem; }
-  .card p { font-size:0.9rem; }
-  .card ul { margin-top:0.5rem; padding-left:1.2rem; }
+  .skill { 
+    background:#c0d6f5; 
+    padding:0.6rem 1rem; 
+    border-radius:20px; 
+    font-size:0.9rem; 
+    transition:0.3s;
+    cursor: pointer;
+  }
+
+  .skill:hover { 
+    background:#7a9ec7; 
+    color:#fff; 
+    transform:translateY(-3px); 
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  }
+
+  /* Cards */
+  .card { 
+    background:#e8efff; 
+    padding:1.5rem; 
+    margin-bottom:1rem; 
+    border-left:4px solid #7a9ec7; 
+    border-radius:5px; 
+    animation: slideIn 0.5s ease forwards; 
+    opacity:0;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .card:hover {
+    transform: translateX(10px);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  }
+
+  .card h3 { 
+    color:#1a3e72; 
+    margin-bottom:0.5rem;
+  }
+
+  .card p { 
+    font-size:1rem;
+    line-height: 1.5;
+  }
+
+  .card ul { 
+    margin-top:0.8rem; 
+    padding-left:1.5rem;
+  }
+
+  .card li {
+    margin-bottom: 0.5rem;
+    line-height: 1.4;
+  }
 
   /* Projects */
-  .projects .project { background:#e3f2fc; padding:1rem; border-radius:5px; margin-bottom:1rem; transition:0.3s; }
-  .projects .project:hover { transform:translateY(-3px); box-shadow:0 3px 10px rgba(0,0,0,0.2); }
+  .project { 
+    background:#e3f2fc; 
+    padding:1.5rem; 
+    border-radius:8px; 
+    margin-bottom:1.5rem; 
+    transition:0.3s;
+  }
+
+  .project:hover { 
+    transform:translateY(-5px); 
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  }
 
   /* Certificates */
-  .certificates li { margin-bottom:0.5rem; }
+  .certificates li { 
+    margin-bottom:1rem;
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .certificates li::before {
+    content: "🎓";
+    position: absolute;
+    left: -5px;
+  }
 
   /* Animations */
-  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
-  @keyframes slideIn { from{opacity:0; transform:translateX(-20px);} to{opacity:1; transform:translateX(0);} }
+  @keyframes fadeIn { 
+    from { opacity:0 } 
+    to { opacity:1 }
+  }
 
+  @keyframes slideIn { 
+    from { opacity:0; transform:translateX(-30px); }
+    to { opacity:1; transform:translateX(0); }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .profile-info {
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .contact-info {
+      width: 100%;
+      text-align: center;
+    }
+
+    .contact-info div {
+      justify-content: center;
+    }
+
+    .nav-menu {
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .window {
+      margin: 1rem;
+      padding: 1rem;
+    }
+  }
 </style>
 </head>
 <body>
 
+<nav class="nav-menu">
+  <a href="#about">About</a>
+  <a href="#education">Education</a>
+  <a href="#experience">Experience</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#certificates">Certificates</a>
+</nav>
+
 <div class="window">
-  <header>
+  <header id="about">
     <div class="profile">
       <img src="/mnt/data/233816b9-fa99-4834-8c7a-7ec9adb94379.png" alt="Arnesh Maurya">
     </div>
@@ -85,7 +291,7 @@
 
   <hr>
 
-  <section class="education">
+  <section id="education" class="education">
     <h2>Education</h2>
     <div class="card">
       <h3>B.Tech - GLA University (07/2015 - 04/2019)</h3>
@@ -93,7 +299,7 @@
     </div>
   </section>
 
-  <section class="experience">
+  <section id="experience" class="experience">
     <h2>Work Experience</h2>
     <div class="card">
       <h3>SAP Hybris Developer - Accenture (02/2023 - Present) Remote</h3>
@@ -119,7 +325,7 @@
     </div>
   </section>
 
-  <section class="skills-section">
+  <section id="skills" class="skills-section">
     <h2>Skills</h2>
     <div class="skills">
       <span class="skill">Hybris B2B/B2C</span>
@@ -137,7 +343,7 @@
     </div>
   </section>
 
-  <section class="projects">
+  <section id="projects" class="projects">
     <h2>Projects</h2>
     <div class="project">
       <h3>BPCL LPG (B2C/B2B) (02/2023 - Present)</h3>
@@ -170,7 +376,7 @@
     </div>
   </section>
 
-  <section class="certificates">
+  <section id="certificates" class="certificates">
     <h2>Certificates</h2>
     <ul>
       <li>SAP Certified Professional - Developer (08/2025 - 08/2026)</li>
@@ -178,7 +384,6 @@
       <li>Microsoft Certified: Azure Developer Associate (03/2025 - Present)</li>
     </ul>
   </section>
-
 </div>
 
 </body>
