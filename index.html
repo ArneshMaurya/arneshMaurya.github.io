@@ -1,108 +1,185 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Arnesh Maurya | SAP Hybris Developer</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Roboto', sans-serif;}
-    body { background: #f5f5f5; color:#333; line-height:1.6; }
-    header { background: #2c3e50; color:#fff; padding:2rem 0; text-align:center; }
-    header h1 { font-size:2.5rem; }
-    header p { font-size:1.2rem; margin-top:0.5rem; }
-    
-    nav { display:flex; justify-content:center; gap:2rem; background:#34495e; padding:1rem; }
-    nav a { color:#fff; text-decoration:none; font-weight:500; transition:0.3s; }
-    nav a:hover { color:#1abc9c; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arnesh Maurya | SAP Hybris Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Basic Reset */
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
+  body { background: linear-gradient(to bottom, #dce4f0, #a3b6d4); color:#000; }
 
-    section { padding:4rem 2rem; max-width:1100px; margin:0 auto; }
+  /* Window 7 style container */
+  .window {
+    background:#f0f0f0;
+    border: 1px solid #7a9ec7;
+    border-radius:4px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
+    padding:1.5rem;
+    max-width: 900px;
+    margin: 2rem auto;
+    animation: fadeIn 1s ease-in;
+  }
 
-    .about, .projects { background:#fff; margin-bottom:2rem; border-radius:8px; padding:2rem; box-shadow:0 4px 10px rgba(0,0,0,0.1);}
-    .about h2, .projects h2 { margin-bottom:1rem; color:#2c3e50; }
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+  }
 
-    .skills { display:flex; flex-wrap:wrap; gap:1rem; margin-top:1rem; }
-    .skill { background:#1abc9c; color:#fff; padding:0.5rem 1rem; border-radius:20px; font-weight:500; }
+  .profile img { width:120px; height:120px; border-radius:50%; border:2px solid #7a9ec7; }
+  .profile-info { max-width: 60%; }
+  .profile-info h1 { color:#1a3e72; font-size:2rem; margin-bottom:0.3rem; }
+  .profile-info h3 { font-weight:400; color:#333; margin-bottom:0.5rem; }
+  .contact-info { text-align:right; font-size:0.9rem; color:#1a3e72; }
+  .contact-info div { margin:0.3rem 0; display:flex; align-items:center; justify-content:flex-end; }
+  .contact-info i { margin-left:0.5rem; }
 
-    .projects-list { display:grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:1.5rem; margin-top:1rem; }
-    .project { background:#ecf0f1; padding:1rem; border-radius:8px; transition:0.3s; }
-    .project:hover { transform: translateY(-5px); box-shadow:0 5px 15px rgba(0,0,0,0.2); }
+  hr { border:none; border-top:1px solid #7a9ec7; margin:1rem 0; }
 
-    .contact form { display:flex; flex-direction:column; gap:1rem; max-width:500px; margin:0 auto; }
-    .contact input, .contact textarea { padding:0.8rem; border-radius:5px; border:1px solid #ccc; width:100%; }
-    .contact button { padding:1rem; border:none; background:#1abc9c; color:#fff; font-weight:700; cursor:pointer; border-radius:5px; transition:0.3s; }
-    .contact button:hover { background:#16a085; }
+  section { margin-top:1rem; }
+  h2 { color:#1a3e72; margin-bottom:0.5rem; }
 
-    footer { text-align:center; padding:2rem; background:#2c3e50; color:#fff; }
-  </style>
+  /* Skills */
+  .skills { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem; }
+  .skill { background:#c0d6f5; padding:0.4rem 0.8rem; border-radius:20px; font-size:0.85rem; transition:0.3s; }
+  .skill:hover { background:#7a9ec7; color:#fff; transform:translateY(-2px); }
+
+  /* Experience/Education cards */
+  .card { background:#e8efff; padding:1rem; margin-bottom:0.8rem; border-left:4px solid #7a9ec7; border-radius:3px; animation: slideIn 0.5s ease forwards; opacity:0; }
+  .card h3 { color:#1a3e72; margin-bottom:0.3rem; }
+  .card p { font-size:0.9rem; }
+  .card ul { margin-top:0.5rem; padding-left:1.2rem; }
+
+  /* Projects */
+  .projects .project { background:#e3f2fc; padding:1rem; border-radius:5px; margin-bottom:1rem; transition:0.3s; }
+  .projects .project:hover { transform:translateY(-3px); box-shadow:0 3px 10px rgba(0,0,0,0.2); }
+
+  /* Certificates */
+  .certificates li { margin-bottom:0.5rem; }
+
+  /* Animations */
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes slideIn { from{opacity:0; transform:translateX(-20px);} to{opacity:1; transform:translateX(0);} }
+
+</style>
 </head>
 <body>
 
+<div class="window">
   <header>
-    <h1>Arnesh Maurya</h1>
-    <p>SAP Hybris Developer | API & Integration Specialist</p>
+    <div class="profile">
+      <img src="/mnt/data/233816b9-fa99-4834-8c7a-7ec9adb94379.png" alt="Arnesh Maurya">
+    </div>
+    <div class="profile-info">
+      <h1>Arnesh Maurya</h1>
+      <h3>Hybris Developer</h3>
+      <p>Results-driven SAP Hybris Developer with 5 years of experience in API development, integration, and system customization.</p>
+    </div>
+    <div class="contact-info">
+      <div>maurya.arnesh07@gmail.com 📧</div>
+      <div>09557982680 📱</div>
+      <div>Bareilly, India 📍</div>
+      <div>github.com/ArneshMaurya 🐱</div>
+    </div>
   </header>
 
-  <nav>
-    <a href="#about">About</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <hr>
 
-  <section id="about" class="about">
-    <h2>About Me</h2>
-    <p>I am a professional SAP Hybris developer with expertise in creating multiple APIs and end-to-end integrations. I enjoy designing scalable solutions and automating business processes using SAP Hybris.</p>
+  <section class="education">
+    <h2>Education</h2>
+    <div class="card">
+      <h3>B.Tech - GLA University (07/2015 - 04/2019)</h3>
+      <p>Computer Science and Engineering (CGPA 7.1) - Mathura</p>
+    </div>
+  </section>
+
+  <section class="experience">
+    <h2>Work Experience</h2>
+    <div class="card">
+      <h3>SAP Hybris Developer - Accenture (02/2023 - Present) Remote</h3>
+      <ul>
+        <li>Developed and improved APIs across different processes (enrollment, order booking).</li>
+        <li>Created & enhanced 50+ APIs improving system performance.</li>
+        <li>Reviewed API contracts, end-to-end defect fixes, and unit testing.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Associate Technology L2 - Publicis Sapient (06/2021 - 02/2023) Noida</h3>
+      <ul>
+        <li>Designed and developed robust solutions for client requirements.</li>
+        <li>Enhanced/fixed production defects and implemented GTM/Google Analytics.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Software Engineer - WIPRO Limited (05/2019 - 05/2021) Bangalore</h3>
+      <ul>
+        <li>Implemented change requests in existing webapp and fixed production defects.</li>
+        <li>Resolved Sonar code issues.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="skills-section">
+    <h2>Skills</h2>
     <div class="skills">
-      <div class="skill">SAP Hybris</div>
-      <div class="skill">API Development</div>
-      <div class="skill">Integration</div>
-      <div class="skill">Java</div>
-      <div class="skill">Spring MVC</div>
-      <div class="skill">REST & SOAP</div>
+      <span class="skill">Hybris B2B/B2C</span>
+      <span class="skill">GITLab</span>
+      <span class="skill">Java</span>
+      <span class="skill">Postman</span>
+      <span class="skill">SVN</span>
+      <span class="skill">JavaScript</span>
+      <span class="skill">HTML, CSS, Bootstrap</span>
+      <span class="skill">DBMS</span>
+      <span class="skill">Soup UI</span>
+      <span class="skill">Putty/MPutty</span>
+      <span class="skill">WinSCP</span>
+      <span class="skill">GoogleTagManager/Omnibug</span>
     </div>
   </section>
 
-  <section id="projects" class="projects">
-    <h2>Projects & Integrations</h2>
-    <div class="projects-list">
-      <div class="project">
-        <h3>Order Management API</h3>
-        <p>Developed end-to-end APIs for managing orders with complex business logic and validations in SAP Hybris.</p>
-      </div>
-      <div class="project">
-        <h3>Payment Gateway Integration</h3>
-        <p>Integrated multiple payment gateways including Razorpay, PineLabs, and JioPay for seamless transactions.</p>
-      </div>
-      <div class="project">
-        <h3>Customer Onboarding Automation</h3>
-        <p>Automated new customer onboarding using Hybris APIs, reducing manual effort by 80%.</p>
-      </div>
+  <section class="projects">
+    <h2>Projects</h2>
+    <div class="project">
+      <h3>BPCL LPG (B2C/B2B) (02/2023 - Present)</h3>
+      <ul>
+        <li>LPGCEP platform to book/register LPG connections.</li>
+        <li>Created APIs for third-party integration (headless).</li>
+        <li>Analyzed and fixed defects.</li>
+      </ul>
+    </div>
+    <div class="project">
+      <h3>Medtronic EShop (B2C) (06/2021 - 01/2022)</h3>
+      <ul>
+        <li>eCommerce platform on Hybris 2105 for healthcare products.</li>
+        <li>Source: SAP, DIH & Front-end, Middleware ETL integration.</li>
+      </ul>
+    </div>
+    <div class="project">
+      <h3>Medtronic MyOrders (B2B) (01/2022 - 01/2023)</h3>
+      <ul>
+        <li>eCommerce on Hybris 2105 for partners/hospitals.</li>
+        <li>Source: SAP, DIH, Salesforce & Middleware Web Methods.</li>
+      </ul>
+    </div>
+    <div class="project">
+      <h3>Philips B2C E-Commerce (05/2019 - 05/2020)</h3>
+      <ul>
+        <li>Worked on Philips Hybris Platform.</li>
+        <li>Learned agile methodology and imported products via impex.</li>
+      </ul>
     </div>
   </section>
 
-  <section id="contact" class="contact">
-    <h2>Contact Me</h2>
-    <form id="contactForm">
-      <input type="text" placeholder="Your Name" required>
-      <input type="email" placeholder="Your Email" required>
-      <textarea placeholder="Your Message" rows="5" required></textarea>
-      <button type="submit">Send Message</button>
-    </form>
+  <section class="certificates">
+    <h2>Certificates</h2>
+    <ul>
+      <li>SAP Certified Professional - Developer (08/2025 - 08/2026)</li>
+      <li>AZ-204: Developing Solutions for Microsoft Azure (03/2025 - Present)</li>
+      <li>Microsoft Certified: Azure Developer Associate (03/2025 - Present)</li>
+    </ul>
   </section>
 
-  <footer>
-    &copy; 2025 Arnesh Maurya | All Rights Reserved
-  </footer>
-
-  <script>
-    // Simple form submit
-    const form = document.getElementById('contactForm');
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      alert('Thank you! Your message has been sent.');
-      form.reset();
-    });
-  </script>
+</div>
 
 </body>
 </html>
