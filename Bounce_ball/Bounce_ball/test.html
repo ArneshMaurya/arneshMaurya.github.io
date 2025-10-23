@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Arena New_lvl1</title>
+    <link rel="stylesheet" type="text/css" href="Ball_style.css">
+</head>
+<body>
+<div>
+<canvas id="main" width="480" height="320" style="border:1px solid black;" onmousemove="movepaddel(event)"></canvas>
+</div>
+
+<script type="text/javascript">
+	
+        var main = document.getElementById("main");
+        var render = main.getContext("2d");
+        var winWi = window.innerWidth-10;
+        var winHe = window.innerHeight;
+        var canvasWi=main.width;
+        var canvasHe=main.height;
+        numLeft = 100;
+        numTop = 100;
+        
+        main.style.left = numLeft.toString()+"px";
+        main.style.top = numTop.toString()+"px";
+        main.style.position = "relative";
+        
+//var interval = setInterval(positionCanva,10);
+</script>
+
+</body>
+</html>

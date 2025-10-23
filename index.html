@@ -1,21 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Arnesh Maurya | SAP Hybris Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;600;700&display=swap" rel="stylesheet" />
 <style>
-  /* Basic Reset */
-  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;}
-  
-  /* Smooth Scroll Behavior */
-  html { scroll-behavior: smooth; }
-  
-  body { 
-    background: linear-gradient(to bottom, #dce4f0, #a3b6d4); 
-    color:#000;
-    padding-top: 60px; /* Space for fixed nav */
+  /* Reset and base */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: linear-gradient(to bottom, #dce4f0, #a3b6d4);
+    color: #121c2a;
+    padding-top: 64px; /* fixed nav space */
+    line-height: 1.6;
   }
 
   /* Navigation */
@@ -24,359 +29,452 @@
     top: 0;
     left: 0;
     right: 0;
-    background: rgba(240, 240, 240, 0.95);
-    padding: 1rem;
+    background: rgba(245, 245, 245, 0.98);
+    padding: 1rem 1.5rem;
     display: flex;
     justify-content: center;
-    gap: 1.5rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    gap: 2rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
     z-index: 1000;
+    font-weight: 600;
   }
-
   .nav-menu a {
     color: #1a3e72;
     text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s;
+    transition: color 0.3s ease;
   }
-
-  .nav-menu a:hover {
+  .nav-menu a:hover,
+  .nav-menu a:focus {
     color: #7a9ec7;
+    outline: none;
   }
 
-  /* Window 7 style container */
+  /* Window style container */
   .window {
-    background:#f0f0f0;
-    border: 1px solid #7a9ec7;
-    border-radius:8px;
-    box-shadow: 5px 5px 15px rgba(0,0,0,0.2);
-    padding:2rem;
-    max-width: 900px;
-    margin: 2rem auto;
-    animation: fadeIn 1s ease-in;
+    background: #fafbfd;
+    border: 1.5px solid #7a9ec7;
+    border-radius: 12px;
+    box-shadow: 7px 7px 18px rgba(0,0,0,0.16);
+    padding: 2.25rem 2.5rem;
+    max-width: 940px;
+    margin: 2.5rem auto 3rem auto;
+    animation: fadeIn 1s ease-in forwards;
   }
 
-  header {
-    display:flex; 
-    justify-content:space-between; 
-    align-items:center;
+  /* Header */
+  header#about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 1.5rem;
+  }
+  .profile img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    border: 4px solid #6096d8;
+    transition: transform 0.3s ease;
+    object-fit: cover;
+  }
+  .profile img:hover,
+  .profile img:focus {
+    transform: scale(1.07);
+    outline: none;
   }
 
-  .profile img { 
-    width:150px; 
-    height:150px; 
-    border-radius:50%; 
-    border:3px solid #7a9ec7;
-    transition: transform 0.3s;
+  .profile-info {
+    flex-grow: 1;
+    min-width: 320px;
+  }
+  .profile-info h1 {
+    color: #1a3e72;
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .profile-info h3 {
+    font-weight: 500;
+    color: #3b455e;
+    margin-bottom: 1rem;
+    font-size: 1.15rem;
+  }
+  .profile-info p {
+    font-size: 1rem;
+    color: #344966;
   }
 
-  .profile img:hover {
-    transform: scale(1.05);
+  /* Contact info */
+  .contact-info {
+    font-size: 1rem;
+    color: #1a3e72;
+    text-align: right;
+    min-width: 200px;
+  }
+  .contact-info div {
+    margin: 0.5rem 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .contact-info div:hover,
+  .contact-info div:focus-within {
+    transform: translateX(-6px);
   }
 
-  .profile-info { 
-    flex: 1;
-    min-width: 300px;
+  /* Separator */
+  hr {
+    border: none;
+    border-top: 2px solid #7a9ec7;
+    margin: 2rem 0;
   }
 
-  .profile-info h1 { 
-    color:#1a3e72; 
-    font-size:2.2rem; 
-    margin-bottom:0.5rem; 
+  /* Sections */
+  section {
+    margin-top: 2.5rem;
+    scroll-margin-top: 72px; /* for sticky nav offset */
+  }
+  section h2 {
+    color: #1a3e72;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    font-size: 1.9rem;
+    border-bottom: 2.5px solid #7a9ec7;
+    padding-bottom: 0.4rem;
+    max-width: fit-content;
   }
 
-  .profile-info h3 { 
-    font-weight:400; 
-    color:#333; 
-    margin-bottom:0.8rem; 
+  /* Cards (experience, education) */
+  .card {
+    background: #f4f8ff;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.25rem;
+    border-left: 5px solid #7a9ec7;
+    border-radius: 8px;
+    box-shadow: 3px 3px 9px rgba(0,0,0,0.07);
+    animation: slideIn 0.6s ease forwards;
+    opacity: 0;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
   }
-
-  .contact-info { 
-    text-align:right; 
-    font-size:1rem; 
-    color:#1a3e72;
+  .card:hover,
+  .card:focus-within {
+    transform: translateX(12px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    outline: none;
   }
-
-  .contact-info div { 
-    margin:0.5rem 0; 
-    display:flex; 
-    align-items:center; 
-    justify-content:flex-end;
-    transition: transform 0.3s;
+  .card h3 {
+    color: #1a3e72;
+    margin-bottom: 0.6rem;
+    font-weight: 700;
   }
-
-  .contact-info div:hover {
-    transform: translateX(-5px);
+  .card p,
+  .card ul {
+    font-size: 1rem;
+    color: #344966;
   }
-
-  hr { 
-    border:none; 
-    border-top:2px solid #7a9ec7; 
-    margin:1.5rem 0; 
+  .card ul {
+    padding-left: 1.6rem;
   }
-
-  section { 
-    margin-top:2rem;
-    scroll-margin-top: 70px; /* Offset for fixed nav */
-  }
-
-  h2 { 
-    color:#1a3e72; 
-    margin-bottom:1rem;
-    font-size: 1.8rem;
+  .card li {
+    margin-bottom: 0.45rem;
+    line-height: 1.45;
   }
 
   /* Skills */
-  .skills { 
-    display:flex; 
-    flex-wrap:wrap; 
-    gap:0.8rem; 
-    margin-top:1rem; 
+  .skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
   }
-
-  .skill { 
-    background:#c0d6f5; 
-    padding:0.6rem 1rem; 
-    border-radius:20px; 
-    font-size:0.9rem; 
-    transition:0.3s;
-    cursor: pointer;
+  .skill {
+    background: #c7dafb;
+    padding: 0.7rem 1.2rem;
+    border-radius: 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a3e72;
+    cursor: default;
+    user-select: none;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.25s ease;
   }
-
-  .skill:hover { 
-    background:#7a9ec7; 
-    color:#fff; 
-    transform:translateY(-3px); 
-    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
-  }
-
-  /* Cards */
-  .card { 
-    background:#e8efff; 
-    padding:1.5rem; 
-    margin-bottom:1rem; 
-    border-left:4px solid #7a9ec7; 
-    border-radius:5px; 
-    animation: slideIn 0.5s ease forwards; 
-    opacity:0;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-
-  .card:hover {
-    transform: translateX(10px);
-    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-  }
-
-  .card h3 { 
-    color:#1a3e72; 
-    margin-bottom:0.5rem;
-  }
-
-  .card p { 
-    font-size:1rem;
-    line-height: 1.5;
-  }
-
-  .card ul { 
-    margin-top:0.8rem; 
-    padding-left:1.5rem;
-  }
-
-  .card li {
-    margin-bottom: 0.5rem;
-    line-height: 1.4;
+  .skill:hover,
+  .skill:focus {
+    background-color: #7a9ec7;
+    color: #ffffff;
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+    outline: none;
   }
 
   /* Projects */
-  .project { 
-    background:#e3f2fc; 
-    padding:1.5rem; 
-    border-radius:8px; 
-    margin-bottom:1.5rem; 
-    transition:0.3s;
+  .project {
+    background: #e7f2ff;
+    padding: 1.6rem 2rem;
+    border-radius: 10px;
+    margin-bottom: 1.6rem;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .project:hover,
+  .project:focus-within {
+    transform: translateY(-6px);
+    box-shadow: 0 7px 17px rgba(0,0,0,0.18);
+    outline: none;
+  }
+  .project h3 {
+    margin-bottom: 0.6rem;
+    font-weight: 700;
+    color: #1a3e72;
+  }
+  .project ul {
+    padding-left: 1.6rem;
+    color: #344966;
+  }
+  .project li {
+    margin-bottom: 0.5rem;
+    line-height: 1.45;
   }
 
-  .project:hover { 
-    transform:translateY(-5px); 
-    box-shadow:0 5px 15px rgba(0,0,0,0.2);
-  }
-
-  /* Certificates */
-  .certificates li { 
-    margin-bottom:1rem;
-    padding-left: 20px;
+  /* Certificates list */
+  .certificates li {
+    margin-bottom: 1.2rem;
+    padding-left: 25px;
     position: relative;
+    color: #344966;
+    font-weight: 600;
   }
-
   .certificates li::before {
     content: "🎓";
     position: absolute;
-    left: -5px;
+    left: 0;
+    top: 2px;
+  }
+
+  /* Games section */
+  .games-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.25rem;
+    margin-top: 1.75rem;
+  }
+  .game-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 1.8rem 2rem;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+    transition: transform 0.35s cubic-bezier(0.4,0,0.2,1), box-shadow 0.35s ease;
+  }
+  .game-card:hover,
+  .game-card:focus-within {
+    transform: translateY(-12px);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+    outline: none;
+  }
+  .game-card h3 {
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+    color: #1a3e72;
+    font-size: 1.3rem;
+  }
+  .game-preview {
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 1.1rem 0;
+  }
+  .game-preview img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+  .game-preview img:hover,
+  .game-preview img:focus {
+    transform: scale(1.12);
+    outline: none;
+  }
+  .game-card p {
+    font-size: 1rem;
+    color: #3b455e;
+    margin-bottom: 1.1rem;
+  }
+  .play-btn {
+    display: inline-block;
+    background: #1a3e72;
+    color: #ffffff;
+    padding: 0.85rem 1.75rem;
+    border-radius: 30px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+  .play-btn:hover,
+  .play-btn:focus {
+    background: #7a9ec7;
+    outline: none;
   }
 
   /* Animations */
-  @keyframes fadeIn { 
-    from { opacity:0 } 
-    to { opacity:1 }
+  @keyframes fadeIn {
+    from { opacity: 0 }
+    to { opacity: 1 }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px) }
+    to { opacity: 1; transform: translateX(0) }
   }
 
-  @keyframes slideIn { 
-    from { opacity:0; transform:translateX(-30px); }
-    to { opacity:1; transform:translateX(0); }
-  }
-
-  /* Responsive Design */
+  /* Responsive */
   @media (max-width: 768px) {
-    header {
+    header#about {
       flex-direction: column;
       text-align: center;
     }
-
-    .profile-info {
+    .profile-info, .contact-info {
       max-width: 100%;
       text-align: center;
+      min-width: unset;
     }
-
-    .contact-info {
-      width: 100%;
-      text-align: center;
-    }
-
     .contact-info div {
       justify-content: center;
     }
-
     .nav-menu {
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.2rem;
+      padding: 0.85rem 1rem;
+      font-size: 0.95rem;
     }
-
     .window {
-      margin: 1rem;
-      padding: 1rem;
+      margin: 1rem 1.25rem;
+      padding: 1.5rem 1.8rem;
+    }
+    .games-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
     }
   }
 </style>
 </head>
 <body>
 
-<nav class="nav-menu">
+<nav class="nav-menu" role="navigation" aria-label="Primary navigation menu">
   <a href="#about">About</a>
   <a href="#education">Education</a>
   <a href="#experience">Experience</a>
   <a href="#skills">Skills</a>
   <a href="#projects">Projects</a>
   <a href="#certificates">Certificates</a>
+  <a href="#games">Games</a>
 </nav>
 
-<div class="window">
-  <header id="about">
+<main class="window" role="main">
+  <header id="about" tabindex="-1">
     <div class="profile">
-      <img src="/mnt/data/233816b9-fa99-4834-8c7a-7ec9adb94379.png" alt="Arnesh Maurya">
+      <img src="/mnt/data/233816b9-fa99-4834-8c7a-7ec9adb94379.png" alt="Portrait of Arnesh Maurya" />
     </div>
     <div class="profile-info">
       <h1>Arnesh Maurya</h1>
       <h3>Hybris Developer</h3>
       <p>Results-driven SAP Hybris Developer with 5 years of experience in API development, integration, and system customization.</p>
     </div>
-    <div class="contact-info">
-      <div>maurya.arnesh07@gmail.com 📧</div>
-      <div>09557982680 📱</div>
+    <address class="contact-info">
+      <div><a href="mailto:maurya.arnesh07@gmail.com" aria-label="Send email to Arnesh Maurya">maurya.arnesh07@gmail.com</a> 📧</div>
+      <div><a href="tel:+919557982680" aria-label="Call Arnesh Maurya">09557982680</a> 📱</div>
       <div>Bareilly, India 📍</div>
-      <div>github.com/ArneshMaurya 🐱</div>
-    </div>
+      <div><a href="https://github.com/ArneshMaurya" target="_blank" rel="noopener noreferrer" aria-label="Open Arnesh Maurya GitHub profile">github.com/ArneshMaurya</a> 🐱</div>
+    </address>
   </header>
 
-  <hr>
+  <hr />
 
-  <section id="education" class="education">
+  <section id="education" class="education" tabindex="-1">
     <h2>Education</h2>
-    <div class="card">
+    <article class="card">
       <h3>B.Tech - GLA University (07/2015 - 04/2019)</h3>
       <p>Computer Science and Engineering (CGPA 7.1) - Mathura</p>
-    </div>
+    </article>
   </section>
 
-  <section id="experience" class="experience">
+  <section id="experience" class="experience" tabindex="-1">
     <h2>Work Experience</h2>
-    <div class="card">
+    <article class="card" tabindex="0">
       <h3>SAP Hybris Developer - Accenture (02/2023 - Present) Remote</h3>
       <ul>
         <li>Developed and improved APIs across different processes (enrollment, order booking).</li>
         <li>Created & enhanced 50+ APIs improving system performance.</li>
         <li>Reviewed API contracts, end-to-end defect fixes, and unit testing.</li>
       </ul>
-    </div>
-    <div class="card">
+    </article>
+    <article class="card" tabindex="0">
       <h3>Associate Technology L2 - Publicis Sapient (06/2021 - 02/2023) Noida</h3>
       <ul>
         <li>Designed and developed robust solutions for client requirements.</li>
         <li>Enhanced/fixed production defects and implemented GTM/Google Analytics.</li>
       </ul>
-    </div>
-    <div class="card">
+    </article>
+    <article class="card" tabindex="0">
       <h3>Software Engineer - WIPRO Limited (05/2019 - 05/2021) Bangalore</h3>
       <ul>
         <li>Implemented change requests in existing webapp and fixed production defects.</li>
         <li>Resolved Sonar code issues.</li>
       </ul>
-    </div>
+    </article>
   </section>
 
-  <section id="skills" class="skills-section">
+  <section id="skills" class="skills-section" tabindex="-1">
     <h2>Skills</h2>
-    <div class="skills">
-      <span class="skill">Hybris B2B/B2C</span>
-      <span class="skill">GITLab</span>
-      <span class="skill">Java</span>
-      <span class="skill">Postman</span>
-      <span class="skill">SVN</span>
-      <span class="skill">JavaScript</span>
-      <span class="skill">HTML, CSS, Bootstrap</span>
-      <span class="skill">DBMS</span>
-      <span class="skill">Soup UI</span>
-      <span class="skill">Putty/MPutty</span>
-      <span class="skill">WinSCP</span>
-      <span class="skill">GoogleTagManager/Omnibug</span>
+    <div class="skills" role="list">
+      <span class="skill" role="listitem">Hybris B2B/B2C</span>
+      <span class="skill" role="listitem">GITLab</span>
+      <span class="skill" role="listitem">Java</span>
+      <span class="skill" role="listitem">Postman</span>
+      <span class="skill" role="listitem">SVN</span>
+      <span class="skill" role="listitem">JavaScript</span>
+      <span class="skill" role="listitem">HTML, CSS, Bootstrap</span>
+      <span class="skill" role="listitem">DBMS</span>
+      <span class="skill" role="listitem">Soap UI</span>
+      <span class="skill" role="listitem">Putty/MPutty</span>
+      <span class="skill" role="listitem">WinSCP</span>
+      <span class="skill" role="listitem">Google Tag Manager / Omnibug</span>
     </div>
   </section>
 
-  <section id="projects" class="projects">
+  <section id="projects" class="projects" tabindex="-1">
     <h2>Projects</h2>
-    <div class="project">
+    <article class="project" tabindex="0">
       <h3>BPCL LPG (B2C/B2B) (02/2023 - Present)</h3>
       <ul>
         <li>LPGCEP platform to book/register LPG connections.</li>
         <li>Created APIs for third-party integration (headless).</li>
         <li>Analyzed and fixed defects.</li>
       </ul>
-    </div>
-    <div class="project">
+    </article>
+    <article class="project" tabindex="0">
       <h3>Medtronic EShop (B2C) (06/2021 - 01/2022)</h3>
       <ul>
         <li>eCommerce platform on Hybris 2105 for healthcare products.</li>
         <li>Source: SAP, DIH & Front-end, Middleware ETL integration.</li>
       </ul>
-    </div>
-    <div class="project">
+    </article>
+    <article class="project" tabindex="0">
       <h3>Medtronic MyOrders (B2B) (01/2022 - 01/2023)</h3>
       <ul>
         <li>eCommerce on Hybris 2105 for partners/hospitals.</li>
         <li>Source: SAP, DIH, Salesforce & Middleware Web Methods.</li>
       </ul>
-    </div>
-    <div class="project">
+    </article>
+    <article class="project" tabindex="0">
       <h3>Philips B2C E-Commerce (05/2019 - 05/2020)</h3>
       <ul>
         <li>Worked on Philips Hybris Platform.</li>
         <li>Learned agile methodology and imported products via impex.</li>
       </ul>
-    </div>
+    </article>
   </section>
 
-  <section id="certificates" class="certificates">
+  <section id="certificates" class="certificates" tabindex="-1">
     <h2>Certificates</h2>
     <ul>
       <li>SAP Certified Professional - Developer (08/2025 - 08/2026)</li>
@@ -384,7 +482,132 @@
       <li>Microsoft Certified: Azure Developer Associate (03/2025 - Present)</li>
     </ul>
   </section>
-</div>
+
+<section id="games" class="games" tabindex="-1">
+  <h2>Fun Games</h2>
+  <div class="games-grid">
+    <!-- Bounce Ball Games -->
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - Auto</h3>
+      <div class="game-preview">
+        <img src="path/to/your/bounce-preview.png" alt="Bounce Ball Auto Preview" />
+      </div>
+      <p>Classic auto paddle Bounce Ball game.</p>
+      <a href="Bounce_ball/Bounce_Auto.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - Level 2 Arena</h3>
+      <div class="game-preview">
+        <img src="path/to/your/arena2-preview.png" alt="Level 2 Arena Preview" />
+      </div>
+      <p>Advanced level with new arena.</p>
+      <a href="Bounce_ball/bounce_ball_arena_lvl2.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - Arena</h3>
+      <div class="game-preview">
+        <img src="path/to/your/arena-preview.png" alt="Arena Preview" />
+      </div>
+      <p>Standard brick breaker arena.</p>
+      <a href="Bounce_ball/bounce_ball_arena.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - New Arena Lvl1</h3>
+      <div class="game-preview">
+        <img src="path/to/your/new-arena1-preview.png" alt="New Arena Level 1 Preview" />
+      </div>
+      <p>New level 1 brick breaker arena.</p>
+      <a href="Bounce_ball/bounce_ball_arenaNEw_lvl1.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - Test 2.10</h3>
+      <div class="game-preview">
+        <img src="path/to/your/test2-preview.png" alt="Bounce Ball Test 2.10 Preview" />
+      </div>
+      <p>Experimental gameplay test.</p>
+      <a href="Bounce_ball/test_2.10.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - Test</h3>
+      <div class="game-preview">
+        <img src="path/to/your/test-preview.png" alt="Bounce Ball Test Preview" />
+      </div>
+      <p>Brick breaker test mode.</p>
+      <a href="Bounce_ball/test.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Bounce Ball - Auto All Side</h3>
+      <div class="game-preview">
+        <img src="path/to/your/autoallside-preview.png" alt="Auto All Side Preview" />
+      </div>
+      <p>Automatic paddle, all sides active.</p>
+      <a href="Bounce_ball/auto_all_side.html" class="play-btn">Play Now</a>
+    </article>
+    <!-- Snake Game Enhancement -->
+    <article class="game-card" tabindex="0">
+      <h3>Snake Game</h3>
+      <div class="game-preview">
+        <img src="path/to/your/snake-preview.png" alt="Snake Game Preview" />
+      </div>
+      <p>Classic snake, modern controls.</p>
+      <a href="Snake enhacement/testtt_Snake.html" class="play-btn">Play Now</a>
+    </article>
+    <!-- Play Arena Games -->
+    <article class="game-card" tabindex="0">
+      <h3>Play Arena - Level 1</h3>
+      <div class="game-preview">
+        <img src="path/to/your/play-arena1-preview.png" alt="Play Arena Lvl1 Preview" />
+      </div>
+      <p>Fun level 1 arena challenge.</p>
+      <a href="play_arena/play_arina_lvl1.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+      <h3>Play Arena - Level 2</h3>
+      <div class="game-preview">
+        <img src="path/to/your/play-arena2-preview.png" alt="Play Arena Lvl2 Preview" />
+      </div>
+      <p>More difficult arena challenge.</p>
+      <a href="play_arena/play_arina_level2.html" class="play-btn">Play Now</a>
+    </article>
+    <!-- New Control - Add more if needed -->
+    <article class="game-card" tabindex="0">
+      <h3>New Control</h3>
+      <div class="game-preview">
+        <img src="path/to/your/newcontrol-preview.png" alt="New Control Game Preview" />
+      </div>
+      <p>Try out advanced controls.</p>
+      <a href="newControl.html" class="play-btn">Play Now</a>
+    </article>
+    <article class="game-card" tabindex="0">
+  <h3>Babylon Demo</h3>
+  <div class="game-preview">
+    <img src="path/to/your/babylon-preview.png" alt="Babylon Demo Preview" />
+  </div>
+  <p>Babylon.js 3D demo or playground.</p>
+  <a href="babylon/index.html" class="play-btn">Play Now</a>
+</article>
+
+<article class="game-card" tabindex="0">
+  <h3>Babylon 2-Player Level</h3>
+  <div class="game-preview">
+    <img src="path/to/your/2pl-preview.png" alt="Babylon 2-Player Preview" />
+  </div>
+  <p>Babylon.js 2-Player experiment.</p>
+  <a href="babylon/index2Pl.html" class="play-btn">Play Now</a>
+</article>
+
+<article class="game-card" tabindex="0">
+  <h3>Babylon Snake Game</h3>
+  <div class="game-preview">
+    <img src="path/to/your/babylon-snake-preview.png" alt="Babylon Snake Game Preview" />
+  </div>
+  <p>Snake game powered by Babylon.js.</p>
+  <a href="babylon/testtt_Snake.html" class="play-btn">Play Now</a>
+</article>
+  </div>
+</section>
+
+</main>
 
 </body>
 </html>

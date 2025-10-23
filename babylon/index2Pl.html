@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Babylon.js demo</title>
+    <style>
+        html,body,canvas { margin: 0; padding: 0; width: 100%; height: 100%; font-size: 0; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babylonjs/4.0.3/babylon.js"></script>
+</head>
+<body>
+
+<canvas id="render-canvas"></canvas>
+<script>
+    
+    var canvas = document.getElementById("render-canvas");
+    var engine = new BABYLON.Engine(canvas);
+    var scene = new BABYLON.Scene(engine);
+    //scene.clearColor = new BABYLON.Color3(0.8, 0.8, 0.8);
+
+
+    //scene.ambientColor = new BABYLON.Color3(0.3, 0.3, 0.3);
+    scene.fogMode = BABYLON.Scene.FOGMODE_EXP;
+    scene.fogDensity = 0.01;
+    scene.fogStart = 20.0;
+    scene.fogEnd = 60.0;
+    //scene.fogColor = new BABYLON.Color3(0.9, 0.9, 0.85);
+
+    //var camera = new BABYLON.FreeCamera("camera", new BABYLON.Vector3(0, 0, -10), scene);
+    var camera = new BABYLON.ArcRotateCamera("Camera", - Math.PI / 2, Math.PI / 4, 10, BABYLON.Vector3.Zero(), scene);
+    var light = new BABYLON.PointLight("light", new BABYLON.Vector3(10, 10, 0), scene);
+    //var light2 = new BABYLON.HemisphericLight("HemiLight", new BABYLON.Vector3(0, 1, 0), scene);   
+    
+    camera.attachControl(canvas,true);
+
+	var mats = [
+		new BABYLON.Color3(1, 1, 0),
+		new BABYLON.Color3(1, 0, 1),
+		new BABYLON.Color3(0, 1, 1),
+		new BABYLON.Color3(1, 1, 1)
+	]
+
+    var redMat = new BABYLON.StandardMaterial("redMat", scene);
+	redMat.emissiveColor = new BABYLON.Color3(1, 0, 0);
+	
+	var greenMat = new BABYLON.StandardMaterial("greenMat", scene);
+	greenMat.emissiveColor = new BABYLON.Color3(0, 1, 0);
+	
+	var blueMat = new BABYLON.StandardMaterial("blueMat", scene);
+	blueMat.emissiveColor = new BABYLON.Color3(0, 0, 1);
+	
+	var whiteMat = new BABYLON.StandardMaterial("whiteMat", scene);
+	whiteMat.emissiveColor = new BABYLON.Color3(1, 1, 1);
+
+    var volMat = new BABYLON.StandardMaterial("volMat",scene);
+    volMat.emissiveColor = new BABYLON.Color3(1,0,1);
+	
+    var yellowMat = new BABYLON.StandardMaterial("YellowMat",scene);;
+    yellowMat.emissiveColor = mats[0];
+	
+
+    var sphere = BABYLON.MeshBuilder.CreateSphere("sphere", {diameter: 1}, scene);
+    var sphereM = BABYLON.MeshBuilder.CreateSphere("sphere", {diameter: 2}, scene);
+    var sphere1 = BABYLON.MeshBuilder.CreateSphere("sphere", {diameter: 1}, scene);
+    var sphere2 = BABYLON.MeshBuilder.CreateSphere("sphere", {diameter: 1}, scene);
+    var sphere3 = BABYLON.MeshBuilder.CreateSphere("sphere", {diameter: 1}, scene);
+    var sphere4 = BABYLON.MeshBuilder.CreateSphere("sphere", {diameter: 1}, scene);
+
+    sphere.material = blueMat;
+    sphere1.material = greenMat;
+    sphere2.material = redMat;
+    sphere3.material = whiteMat;
+    sphere4.material = volMat;
+    sphereM.material = yellowMat;
+
+
+
+    var t = 0;
+    var renderLoop = function () {
+         t -= 0.01;
+        scene.render();
+        sphere.rotation.y=2*t;
+        //createScene.render();
+        sphere.position.x=Math.cos(t*2)*5;
+        sphere.position.z=Math.sin(Math.sin(t*2))*2; 
+
+        sphere1.position.x=Math.cos(-t*2)*4;
+        sphere1.position.z=Math.sin(Math.sin(-t*2))*4;
+
+        
+        sphere4.position.z=Math.cos(t*2)*3;
+        sphere4.position.y=Math.sin(Math.sin(Math.sin(t*2)))*2;
+        
+        sphere2.position.y=-Math.cos(t*2)*3;
+        sphere2.position.z=-Math.sin(Math.sin(t*2))*5;
+
+        sphere3.position.x=-Math.cos(-t*2)*4;
+        sphere3.position.z=-Math.sin(Math.sin(-t*2))*4;       
+    };
+engine.runRenderLoop(renderLoop);
+
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Babylon.js demo</title>
+    <style>
+        html,body,canvas { margin: 0; padding: 0; width: 100%; height: 100%; font-size: 0; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/babylonjs/4.0.3/babylon.js"></script>
+</head>
+<body>
+
+<canvas id="render-canvas"></canvas>
+<script>
+    
+    var canvas = document.getElementById("render-canvas");
+    var engine = new BABYLON.Engine(canvas);
+    var scene = new BABYLON.Scene(engine);
+    scene.clearColor = new BABYLON.Color3(0.8, 0.8, 0.8);
+    //var camera = new BABYLON.FreeCamera("camera", new BABYLON.Vector3(0, 0, -10), scene);
+    var camera = new BABYLON.ArcRotateCamera("Camera", - Math.PI / 2, Math.PI / 4, 10, BABYLON.Vector3.Zero(), scene);
+    var light = new BABYLON.PointLight("light", new BABYLON.Vector3(10, 10, 0), scene);
+    //var light2 = new BABYLON.HemisphericLight("HemiLight", new BABYLON.Vector3(0, 1, 0), scene);   
+    camera.attachControl(canvas,true);
+    
+ 
+
+    var box = BABYLON.Mesh.CreateBox("box", 2, scene);
+    box.rotation.x = -0.2;
+    box.rotation.y = -0.4;
+
+    var ground = BABYLON.MeshBuilder.CreateGroundFromHeightMap("gdhm", "https://i.imgur.com/MJ7nWVe.jpg", {width:5, height :5, subdivisions: 400, maxHeight: 0.25}, scene);
+
+    var boxMaterial = new BABYLON.StandardMaterial("material", scene);
+    boxMaterial.emissiveColor = new BABYLON.Color3(0, 0.58, 0.86);
+    box.material = boxMaterial;
+
+    var torus = BABYLON.Mesh.CreateTorus("torus", 2, 0.5, 15, scene);
+    torus.position.x = -5;
+    torus.rotation.x = 1.5;
+
+    var torusMaterial = new BABYLON.StandardMaterial("material", scene);
+    torusMaterial.emissiveColor = new BABYLON.Color3(0.4, 0.4, 0.4);
+    torus.material = torusMaterial;
+
+    var cylinder = BABYLON.Mesh.CreateCylinder("cylinder", 2, 2, 2, 12, 1, scene);
+    
+    cylinder.position.x = 5;
+    cylinder.rotation.x = -0.2;
+    
+    var cylinderMaterial = new BABYLON.StandardMaterial("material", scene);
+    cylinderMaterial.emissiveColor = new BABYLON.Color3(1, 0.58, 0);
+    cylinder.material = cylinderMaterial;
+
+    var t = 0;
+
+    var grid = {
+        'h' : 8,
+        'w' : 8
+    };
+	
+    var tiledGround = new BABYLON.MeshBuilder.CreateTiledGround("Tiled Ground", {xmin: -3, zmin: -3, xmax: 3, zmax: 3, subdivisions: grid}, scene);
+
+	//Create the multi material
+    // Create differents materials
+    var whiteMaterial = new BABYLON.StandardMaterial("White", scene);
+    whiteMaterial.diffuseColor = new BABYLON.Color3(1, 1, 1);
+
+    var blackMaterial = new BABYLON.StandardMaterial("Black", scene);
+    blackMaterial.diffuseColor = new BABYLON.Color3(0, 0, 0);
+
+    // Create Multi Material
+    var multimat = new BABYLON.MultiMaterial("multi", scene);
+    multimat.subMaterials.push(whiteMaterial);
+    multimat.subMaterials.push(blackMaterial);
+    
+
+    // Apply the multi material
+    // Define multimat as material of the tiled ground
+    tiledGround.material = multimat;
+   
+    // Needed variables to set subMeshes
+    var verticesCount = tiledGround.getTotalVertices();
+    var tileIndicesLength = tiledGround.getIndices().length / (grid.w * grid.h);
+    
+    // Set subMeshes of the tiled ground
+    tiledGround.subMeshes = [];
+    var base = 0;
+    for (var row = 0; row < grid.h; row++) {
+        for (var col = 0; col < grid.w; col++) {
+            tiledGround.subMeshes.push(new BABYLON.SubMesh(row%2 ^ col%2, 0, verticesCount, base , tileIndicesLength, tiledGround));
+            base += tileIndicesLength;
+        }
+    }
+
+    var createScene = function() {
+    var scene = new BABYLON.Scene(engine);
+
+    var camera = new BABYLON.ArcRotateCamera("Camera", - Math.PI / 2, Math.PI / 4, 10, BABYLON.Vector3.Zero(), scene);
+
+    camera.attachControl(canvas, true);
+	
+	var light1 = new BABYLON.DirectionalLight("DirectionalLight", new BABYLON.Vector3(0, -1, 1), scene);
+    var light2 = new BABYLON.HemisphericLight("HemiLight", new BABYLON.Vector3(0, 1, 0), scene);   
+    light1.intensity =0.75;
+    light2.intensity =0.5;
+
+    var box = BABYLON.MeshBuilder.CreateBox("box", {}, scene);
+    box.position.x = 2;
+
+    var frameRate = 10;
+
+    //Position Animation
+    var xSlide = new BABYLON.Animation("xSlide", "position.x", frameRate, BABYLON.Animation.ANIMATIONTYPE_FLOAT, BABYLON.Animation.ANIMATIONLOOPMODE_CYCLE);
+    
+    var keyFramesP = []; 
+
+    keyFramesP.push({
+        frame: 0,
+        value: 2
+    });
+
+    keyFramesP.push({
+        frame: frameRate,
+        value: -2
+    });
+
+    keyFramesP.push({
+        frame: 2 * frameRate,
+        value: 2
+    });
+
+
+    xSlide.setKeys(keyFramesP);
+
+    //Rotation Animation
+    var yRot = new BABYLON.Animation("yRot", "rotation.y", frameRate, BABYLON.Animation.ANIMATIONTYPE_FLOAT, BABYLON.Animation.ANIMATIONLOOPMODE_CYCLE);
+
+    var keyFramesR = []; 
+
+    keyFramesR.push({
+        frame: 0,
+        value: 0
+    });
+
+    keyFramesR.push({
+        frame: frameRate,
+        value: Math.PI
+    });
+
+    keyFramesR.push({
+        frame: 2 * frameRate,
+        value: 2 * Math.PI
+    });
+
+
+    yRot.setKeys(keyFramesR);
+
+    scene.beginDirectAnimation(box, [xSlide, yRot], 0, 2 * frameRate, true);
+
+	return scene;
+};
+
+
+    var renderLoop = function () {
+        scene.render();
+        //createScene.render();
+        t -= 0.01;
+        box.rotation.y = t*2;
+        torus.scaling.z = Math.abs(Math.sin(t*2))+0.5;
+        cylinder.position.y = Math.sin(t*3);
+        ground.rotation.z = t*4;
+        tiledGround.rotation.y = t*4;
+
+    };
+engine.runRenderLoop(renderLoop);
+
+</script>
+</body>
+</html>
